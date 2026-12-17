@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>relay · agent console</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand"><span class="dot"></span> relay <small>agent console</small></div>
+      <div class="meta">
+        <span id="model">no run yet</span>
+        <span id="turns">turn 0</span>
+        <span id="tokens">0 tokens</span>
+        <span id="watchers" title="People watching this run">1 watching</span>
+      </div>
+    </header>
+
+    <main>
+      <section id="composer">
+        <textarea id="task" rows="3" placeholder="What should the agent do in this folder?"></textarea>
+        <div class="row">
+          <label><input type="checkbox" id="mock" /> Offline demo (no API key)</label>
+          <span class="spacer"></span>
+          <button id="stop" class="ghost" disabled>Stop</button>
+          <button id="go">Run</button>
+        </div>
+        <p class="hint" id="where"></p>
+      </section>
+
+      <section id="timeline" aria-live="polite"></section>
+
+      <form id="followup" hidden>
+        <input id="followup-text" placeholder="Follow up with the agent…" autocomplete="off" />
+        <button>Send</button>
+      </form>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js" type="module"></script>
+  </body>
+</html>

@@ -1,23 +1,29 @@
 {
-  "name": "ChatApp",
-  "version": "1.0.0",
-  "description": "Realtime chat app with rooms using Express, Node.js, Socket.io",
-  "main": "server.js",
-  "scripts": {
-    "start": "node server",
-    "dev": "nodemon server"
+  "name": "relay-harness",
+  "version": "2.0.0",
+  "description": "A small, readable agent harness for Claude: tool calling, permission gates, a live web console and JSONL transcripts.",
+  "type": "module",
+  "bin": {
+    "relay": "bin/relay.js"
   },
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node web/server.js",
+    "demo": "node web/server.js --mock",
+    "cli": "node bin/relay.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
   "author": "Pratham Saxena",
-  "license": "SJSU",
   "dependencies": {
-    "@socket.io/redis-adapter": "^7.1.0",
-    "dotenv": "^14.3.2",
-    "express": "^4.17.1",
-    "moment": "^2.24.0",
-    "redis": "^4.0.2",
-    "socket.io": "^4.4.1"
+    "@anthropic-ai/sdk": "^1.22.0",
+    "express": "^5.1.0",
+    "socket.io": "^4.8.1"
   },
   "devDependencies": {
-    "nodemon": "^2.0.2"
+    "socket.io-client": "^4.8.4"
   }
 }
